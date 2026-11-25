@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: leafwiki
+  labels:
+    app: leafwiki
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: leafwiki
+  template:
+    metadata:
+      labels:
+        app: leafwiki
+    spec:
+      # Recommended — see "Gotcha: enableServiceLinks" below.
+      enableServiceLinks: false
+      containers:
+        - name: leafwiki
+          image: ghcr.io/perber/leafwiki:v0.15.0@sha256:612675da0457c6d970a1b8f11c2b021786bc17bc8f2ffd332a735693f20795ff
+          args:
+            - "--host=0.0.0.0"
+            # we use envoy to terminate TLS
+            # Only needed if nothing in front of LeafWiki terminates TLS and
+            # forwards `X-Forwarded-Proto: https`
+            - "--allow-insecure=true"
+          ports:
+            - containerPort: 8080
+          env:
+            - name: LEAFWIKI_ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: leafwiki-secret
+                  key: admin_password
+            - name: LEAFWIKI_JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: leafwiki-secret
+                  key: jwt_secret
+          volumeMounts:
+            - name: data
+              mountPath: /app/data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: leafwiki-pvc

@@ -1,0 +1,35 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: leafwiki
+  annotations:
+    kube-vip.io/loadbalancerIPs: 192.168.14.16
+    cert-manager.io/cluster-issuer: "local-ca-issuer"
+spec:
+  ingressClassName: cilium
+  rules:
+  - host: leafwiki.nekropolis.irminsul
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: leafwiki
+            port:
+              number: 8080
+  - host: leafwiki.irminsul
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: leafwiki
+            port:
+              number: 8080
+  tls:
+  - hosts:
+    - leafwiki.irminsul
+    - leafwiki.nekropolis.irminsul
+    secretName: leafwiki-certificate
