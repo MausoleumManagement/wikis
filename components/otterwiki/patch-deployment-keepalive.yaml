@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: otterwiki
+spec:
+  template:
+    spec:
+      containers:
+        - name: otterwiki
+          # Keep the image's ENTRYPOINT (/entrypoint.sh) so first-run init
+          # still runs: git-init the repo, write settings.cfg with a fresh
+          # SECRET_KEY, install plugins, set UWSGI_STATIC_MAP.
+          # args replaces only the CMD ("uwsgi --ini /app/uwsgi.ini").
+          # --socket-keepalive turns on SO_KEEPALIVE on the listener so the
+          # kernel sends TCP keepalives; without it, Cilium Envoy's cached
+          # idle upstream connection silently dies in conntrack after a few
+          # minutes and the next request fails with "upstream connect error
+          # ... reset reason: connection timeout" until the next retry.
+          args:
+            - /usr/sbin/uwsgi
+            - --ini
+            - /app/uwsgi.ini
+            - --socket-keepalive

@@ -20,3 +20,4 @@ resources:
 
 patches:
   - path: patch-delete-helm-test-pod.yaml
+  - path: patch-deployment-keepalive.yaml

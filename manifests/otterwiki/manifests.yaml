@@ -66,7 +66,12 @@ spec:
         app.kubernetes.io/name: otterwiki
     spec:
       containers:
-      - envFrom:
+      - args:
+        - /usr/sbin/uwsgi
+        - --ini
+        - /app/uwsgi.ini
+        - --socket-keepalive
+        envFrom:
         - configMapRef:
             name: otterwiki-config
             optional: true
