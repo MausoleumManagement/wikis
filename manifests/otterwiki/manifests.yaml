@@ -70,7 +70,7 @@ spec:
         - /usr/sbin/uwsgi
         - --ini
         - /app/uwsgi.ini
-        - --socket-keepalive
+        - --so-keepalive
         envFrom:
         - configMapRef:
             name: otterwiki-config
