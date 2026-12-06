@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: otterwiki
+  annotations:
+    kube-vip.io/loadbalancerIPs: 192.168.14.16
+    cert-manager.io/cluster-issuer: "local-ca-issuer"
+spec:
+  ingressClassName: cilium
+  rules:
+  - host: otterwiki.irminsul
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: otterwiki
+            port:
+              number: 8080
+  tls:
+  - hosts:
+    - otterwiki.irminsul
+    secretName: otterwiki-certificate

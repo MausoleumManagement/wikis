@@ -1,0 +1,32 @@
+# https://github.com/redimp/otterwiki/blob/main/helm/values.yaml
+# https://otterwiki.com/Installation
+
+# TODO:  pin image hash
+image:
+  repository: redimp/otterwiki
+  tag: 2-slim
+  pullPolicy: IfNotPresent
+
+# we render the Ingress ourselves so we get kube-vip's loadbalancerIPs
+# annotation and the local-ca-issuer annotation
+ingress:
+  enabled: false
+
+# the -slim image only listens on 8080
+service:
+  port: 8080
+
+# reuse the PVC we declare separately, so we get our cephfs storageClass
+persistence:
+  enabled: true
+  existingClaim: otterwiki-data
+
+# non-root: -slim image runs as uid 33 (www-data)
+# the chart renders .Values.securityContext and .Values.podSecurityContext
+# natively into the deployment, no patches required
+podSecurityContext:
+  fsGroup: 33
+securityContext:
+  runAsNonRoot: true
+  runAsUser: 33
+  runAsGroup: 33

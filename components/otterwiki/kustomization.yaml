@@ -1,0 +1,22 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: otterwiki
+
+# https://github.com/redimp/otterwiki/tree/main/helm
+# https://otterwiki.com/Installation
+helmCharts:
+  - name: otterwiki
+    namespace: otterwiki
+    repo: https://charts.otterwiki.com
+    version: 0.2.0
+    releaseName: otterwiki
+    valuesFile: values.yaml
+
+resources:
+  - namespace.yaml
+  - ingress.yaml
+  - pvc.yaml
+
+patches:
+  - path: patch-delete-helm-test-pod.yaml
