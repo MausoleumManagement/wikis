@@ -4,7 +4,7 @@
 # TODO:  pin image hash
 image:
   repository: redimp/otterwiki
-  tag: 2-slim
+  tag: 2-slim@sha256:1b6fe471d75f2069ba7759705b3ef4c5c4d28262f6d06b3750e2d5501dcc79af
   pullPolicy: IfNotPresent
 
 # we render the Ingress ourselves so we get kube-vip's loadbalancerIPs
