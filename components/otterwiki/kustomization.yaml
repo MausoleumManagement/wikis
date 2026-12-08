@@ -9,7 +9,7 @@ helmCharts:
   - name: otterwiki
     namespace: otterwiki
     repo: https://charts.otterwiki.com
-    version: 0.2.0
+    version: 0.2.1
     releaseName: otterwiki
     valuesFile: values.yaml
 
